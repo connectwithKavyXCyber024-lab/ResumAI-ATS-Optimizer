@@ -1,0 +1,199 @@
+/* ResumAI Custom Style Sheets */
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bounce-slow {
+  animation: bounceSlow 3.5s ease-in-out infinite;
+}
+
+/* Custom Hide Scrollbar classes */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism Styles */
+.glass-card {
+  backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.8);
+}
+.dark .glass-card {
+  backdrop-filter: blur(12px);
+  background-color: rgba(15, 23, 42, 0.85);
+}
+
+/* Tab Active Styles */
+.tab-btn {
+  background-color: transparent;
+  color: #64748b;
+  border: 1px solid transparent;
+}
+.dark .tab-btn {
+  color: #94a3b8;
+}
+
+.tab-btn.active {
+  background-color: #4f46e5;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+}
+.dark .tab-btn.active {
+  background-color: #6366f1;
+  color: #ffffff !important;
+}
+
+/* Theme accent selector dynamic indicator */
+.theme-accent-dot.active::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid #4f46e5;
+  border-radius: 9999px;
+}
+.dark .theme-accent-dot.active::after {
+  border-color: #ffffff;
+}
+
+/* Custom resume paper styling */
+#resume-container-print {
+  --preview-accent: #6366f1; /* default indigo */
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1e293b;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 2rem;
+  box-sizing: border-box;
+}
+
+/* Responsive Scaling for Preview Container to avoid overflowing screens */
+@media (max-width: 1024px) {
+  #resume-container-print {
+    transform: scale(0.9);
+    transform-origin: top center;
+    margin-bottom: -100px;
+  }
+}
+@media (max-width: 768px) {
+  #resume-container-print {
+    transform: scale(0.72);
+    transform-origin: top center;
+    margin-bottom: -220px;
+  }
+}
+@media (max-width: 480px) {
+  #resume-container-print {
+    transform: scale(0.48);
+    transform-origin: top center;
+    margin-bottom: -480px;
+  }
+}
+
+/* Typography Overrides for Resume Preview */
+#resume-container-print.font-sans {
+  font-family: 'Inter', sans-serif;
+}
+#resume-container-print.font-serif {
+  font-family: 'Playfair Display', 'Georgia', serif;
+}
+#resume-container-print.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+#resume-container-print.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Layout Specific Details for Resume Renderer */
+.section-title-line {
+  height: 2px;
+  background-color: var(--preview-accent);
+  margin-top: 4px;
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+.bullet-item::before {
+  content: '•';
+  color: var(--preview-accent);
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+  font-weight: bold;
+}
+
+/* Print Overrides - Critical for Print Resume feature */
+@media print {
+  /* Set body to white and reset scroll */
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Hide entire dashboard UI, footer, header */
+  #app-header,
+  #app-footer,
+  #view-home,
+  #view-editor > section:first-of-type, /* Hide Left Workspace */
+  #view-editor > section:last-of-type > div:first-of-type, /* Hide Controls Bar */
+  #view-editor > section:last-of-type > div:nth-of-type(2), /* Hide Score Indicator */
+  #btn-mobile-toggle {
+    display: none !important;
+  }
+
+  /* Style main dashboard right panel to not be scrollable or bounded */
+  #view-editor {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  
+  #view-editor > section:last-of-type {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Make A4 Container occupy absolute page dimensions and remove shadow styling */
+  #resume-container-print {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+}
